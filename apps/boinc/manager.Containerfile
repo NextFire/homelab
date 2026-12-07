@@ -1,4 +1,4 @@
-FROM jlesage/baseimage-gui:debian-13-v4.15.1
+FROM jlesage/baseimage-gui:debian-13-v4.15.3
 
 RUN <<EOF
 add-pkg boinc-manager
