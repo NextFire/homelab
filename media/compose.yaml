@@ -98,8 +98,10 @@ services:
       context: soloist
       dockerfile: Containerfile
     environment:
+      - CACHE_DIRECTORY=/cache
+      - STATE_DIRECTORY=/data
       - XDG_RUNTIME_DIR=/run
-    command: --verbose --data-dir /data --cache-dir /cache --device-name 'Spotify Soloist' --api-key $SOLOIST_API_KEY
+    command: --verbose --device-name 'Spotify Soloist' --api-key $SOLOIST_API_KEY --initial-volume 100
     volumes:
       - ./.volumes/soloist:/data
       - soloist-cache:/cache
