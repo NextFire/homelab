@@ -93,6 +93,21 @@ services:
       - traefik.http.services.flexget-docker.loadbalancer.server.port=5050
       - traefik.http.middlewares.flexget-auth.headers.customRequestHeaders.Authorization=Token $FLEXGET_TOKEN
 
+  soloist:
+    build:
+      context: soloist
+      dockerfile: Containerfile
+    environment:
+      - XDG_RUNTIME_DIR=/run
+    command: --verbose --data-dir /data --cache-dir /cache --device-name 'Spotify Soloist' --api-key $SOLOIST_API_KEY
+    volumes:
+      - ./.volumes/soloist:/data
+      - soloist-cache:/cache
+      - /run/user/1000/pipewire-0:/run/pipewire-0
+    network_mode: host
+    restart: unless-stopped
+
 volumes:
   rclone-cache:
   jellyfin-cache:
+  soloist-cache:
