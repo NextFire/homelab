@@ -72,3 +72,15 @@ services:
       - ./.volumes/borg/cache:/root/.cache/borg # checksums used for deduplication
       - ../shared/rclone:/root/.config/rclone
     restart: unless-stopped
+
+  samba:
+    image: dockurr/samba:4.23.10
+    environment:
+      - NAME=$SAMBA_NAME
+      - USER=$SAMBA_USER
+      - PASS=$SAMBA_PASS
+    ports:
+      - "445:445/tcp"
+    volumes:
+      - $SAMBA_SHARE:/shared
+    restart: unless-stopped
