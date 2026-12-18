@@ -115,7 +115,7 @@ services:
       dockerfile: Containerfile
     environment:
       - XDG_RUNTIME_DIR=/run
-    command: -n '$UXPLAY_DEVICE_NAME' -nh -vs 0 -as pipewiresink
+    command: -n '$UXPLAY_DEVICE_NAME' -nh -vs 0 -as pipewiresink -async
     volumes:
       - /run/user/1000/pipewire-0:/run/pipewire-0
       - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket:ro
