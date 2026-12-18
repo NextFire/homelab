@@ -109,16 +109,14 @@ services:
     network_mode: host
     restart: unless-stopped
 
-  uxplay:
-    build:
-      context: uxplay
-      dockerfile: Containerfile
-    environment:
-      - XDG_RUNTIME_DIR=/run
-    command: -n '$UXPLAY_DEVICE_NAME' -nh -vs 0 -as pipewiresink -d
+  shairport:
+    image: mikebrady/shairport-sync:5.8.2
+    command: -o pipewire
     volumes:
-      - /run/user/1000/pipewire-0:/run/pipewire-0
-      - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket:ro
+      - ./.volumes/shairport/shairport-sync.conf:/etc/shairport-sync.conf
+      - /run/user/1000/pipewire-0:/tmp/pipewire-0
+    cap_add:
+      - SYS_NICE
     network_mode: host
     restart: unless-stopped
 
