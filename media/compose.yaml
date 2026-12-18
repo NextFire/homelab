@@ -101,11 +101,24 @@ services:
       - CACHE_DIRECTORY=/cache
       - STATE_DIRECTORY=/data
       - XDG_RUNTIME_DIR=/run
-    command: --verbose --device-name 'Spotify Soloist' --api-key $SOLOIST_API_KEY --initial-volume 100
+    command: --device-name '$SOLOIST_DEVICE_NAME' --api-key $SOLOIST_API_KEY --initial-volume 100 --verbose
     volumes:
       - ./.volumes/soloist:/data
       - soloist-cache:/cache
       - /run/user/1000/pipewire-0:/run/pipewire-0
+    network_mode: host
+    restart: unless-stopped
+
+  uxplay:
+    build:
+      context: uxplay
+      dockerfile: Containerfile
+    environment:
+      - XDG_RUNTIME_DIR=/run
+    command: -n '$UXPLAY_DEVICE_NAME' -nh -vs 0 -as pipewiresink
+    volumes:
+      - /run/user/1000/pipewire-0:/run/pipewire-0
+      - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket:ro
     network_mode: host
     restart: unless-stopped
 
